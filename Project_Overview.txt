@@ -1,0 +1,66 @@
+-Fetal Biometry Landmark Detection from Ultrasound Images
+
+-Project Overview
+This project implements an end-to-end deep learning pipeline to automatically detect fetal cranial landmarks from ultrasound images. The detected landmarks are used to visualize and measure two clinically important biometric parameters:
+
+- BPD (Biparietal Diameter)
+- OFD (Occipitofrontal Diameter)
+
+The final output is a set of ultrasound images with predicted landmarks and measurement lines overlaid, providing clear and interpretable visual results.
+
+-Dataset
+The dataset provided by the company contains:
+- Ultrasound fetal head images
+- A CSV file with ground-truth landmark annotations
+
+Each image has four annotated landmark points:
+- Two points for OFD
+- Two points for BPD
+
+File used:
+- `role_challenge_dataset_ground_truth.csv`
+
+Methodology
+
+1. Ground Truth Visualization
+A script is used to visualize the provided annotations by drawing landmark points and BPD/OFD lines on the original images. This step verifies data correctness and establishes the expected output format.
+
+2. Deep Learning Landmark Detection
+A heatmap-based landmark detection approach is used:
+- Input: Grayscale ultrasound image
+- Model: Convolutional Neural Network (CNN)
+- Output: Four heatmaps corresponding to the four landmarks
+- Landmark coordinates are extracted from the peak of each heatmap
+
+This approach is stable and commonly used in medical image landmark localization tasks.
+
+3. Output Generation
+Predicted landmarks are drawn on ultrasound images along with:
+- BPD line (yellow)
+- OFD line (green)
+
+These output images demonstrate the model’s performance visually.
+
+Project Structure
+fetal_landmark_project/
+
+images/ # Input ultrasound images
+masks/ # Provided masks (not mandatory for this approach)
+outputs_gt/ # Ground truth visualizations
+outputs_pred/ # Model predicted outputs
+
+draw_landmarks.py # Ground truth visualization
+
+dataset.py # Dataset loader & heatmap generation
+
+model.py # CNN model definition
+
+utils.py # Utility functions
+
+train.py # Model training script
+
+infer.py # Inference & output generation
+
+landmark_model.pth # Trained model weights
+
+role_challenge_dataset_ground_truth.csv
